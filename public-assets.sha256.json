@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "pripara-arcade-patcher",
-  "applicationVersion": "1.4.0",
-  "patchVersion": "V28",
+  "applicationVersion": "1.5.0",
+  "patchVersion": "V30",
   "files": [
     {
       "path": ".nojekyll",
@@ -11,8 +11,8 @@
     },
     {
       "path": "app.js",
-      "size": 17467,
-      "sha256": "4e67c71a5f581a947e75fdb362951ef73a275e292e9fe0b816d80bf379eda7df"
+      "size": 17690,
+      "sha256": "26454278d3a4c603ea332cf8d6cc83f7c1d8e322755110b5d686718cdf709812"
     },
     {
       "path": "data/config-rules.json",
@@ -21,43 +21,43 @@
     },
     {
       "path": "data/patch-manifest.json",
-      "size": 8276,
-      "sha256": "427f9212900f393739e36dd2467ddca28a255958a09e4c25532e93f5b46d5796"
+      "size": 9808,
+      "sha256": "d71e06313c009ea0dbaaae42f877f44b4b950f8fe715b3a3ae8d2ed9eb852554"
     },
     {
-      "path": "data/prineo-base-to-v28.ppd.gz",
-      "size": 5829,
-      "sha256": "3211e856f7319e290011db1148e46b987611613632214a7de2c56b69399fc35b"
+      "path": "data/prineo-base-to-v30.ppd.gz",
+      "size": 5869,
+      "sha256": "ac89348c5b78aa7352d20b85aec90e30cc1f756f39d6b2ae3882abbe3b117a64"
     },
     {
-      "path": "data/prineo-camfix-to-v28.ppd.gz",
-      "size": 5724,
-      "sha256": "6618d04e2d92b20e0fcfd82e26962f6eeb6fed8498a5549463faaa0cefc9983e"
+      "path": "data/prineo-camfix-to-v30.ppd.gz",
+      "size": 5765,
+      "sha256": "cfde66a76ae3fd18fbf8bdb7d222e16dff4ddb79aabc563de23ad0567665ae62"
     },
     {
       "path": "engine/apply-prineo-delta.mjs",
-      "size": 3671,
-      "sha256": "5d73186a2c4e15c0c741a044ca38b77f161541fe5e41fe7f95b20a090cb337d6"
+      "size": 3720,
+      "sha256": "7d871fabfbc6f3f34037fafee3f31f6e07696e56b1e19f4e5d8a8388f7c85c28"
     },
     {
       "path": "engine/config-patch.mjs",
-      "size": 3693,
-      "sha256": "742dc62be9a22ad9937572980a54b283b7f16afff51507712bd74990114fd636"
+      "size": 3744,
+      "sha256": "5d7de49ce2b322b3ed264a3a4e0efeb83595481f2160b9d23c8af284bca4993f"
     },
     {
       "path": "engine/hash.js",
-      "size": 3029,
-      "sha256": "51ccf54b909f5aa8f4fdde47a619258ddf6d6a613bf6beb85cb984d4f47796b3"
+      "size": 3040,
+      "sha256": "21113ca78c8bd67e64c8e363da01dc939a409e6c8972b7c6ef583334853cd041"
     },
     {
       "path": "engine/patch.js",
-      "size": 12359,
-      "sha256": "6c496cd7a897cff46bb868fe4eab7c83b99ce32dc9c99ac18a57a3dcaefad84e"
+      "size": 12704,
+      "sha256": "46042193016258ab8cec4b7c0461ca76a877c3603106c47d34fd2a66084748e8"
     },
     {
       "path": "engine/rar-select.js",
-      "size": 18239,
-      "sha256": "b8df37c12faaa0ce15bff17eb66110a7ec93f40c98b5a8c40fea2516035504eb"
+      "size": 18402,
+      "sha256": "b4ae0e7378bbac8d29400fd454a6ea134eae27bfc05a632e46889df69fa99d9c"
     },
     {
       "path": "engine/vendor/unrar/Extractor.js",
@@ -106,13 +106,13 @@
     },
     {
       "path": "index.html",
-      "size": 10758,
-      "sha256": "602467bd9bb8e20dd129edc1a984adf2a47dac350d983932ffd4b6a3c9fc5472"
+      "size": 11108,
+      "sha256": "ad286d2f88764f28a00fdb80c3f98be750343f4178eef9ee40d25703951fa1dd"
     },
     {
       "path": "release.js",
       "size": 281,
-      "sha256": "619ed4d9ceb126097cfa9cbe6def6fabdcb6ad2fcda6ddc6ea79f42166a56b0e"
+      "sha256": "771c77df913f0d0f8ce7dfbd7a1e2e61dfe249dc8c57c04be3b0778ebecaf1a3"
     },
     {
       "path": "style.css",
@@ -121,8 +121,8 @@
     },
     {
       "path": "worker.js",
-      "size": 2056,
-      "sha256": "6a8de87acece879f4bf8303c2b0d36734ac0fab79557528b6262525f02d21919"
+      "size": 2086,
+      "sha256": "3648bc9ac0f370b9baf8395e4104736e98431586ae853a4396016e1cc3151f6f"
     }
   ]
 }

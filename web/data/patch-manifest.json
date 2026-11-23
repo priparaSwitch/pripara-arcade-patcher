@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "applicationVersion": "1.4.0",
-  "patchVersion": "V28",
-  "id": "pripara-hk-v28",
+  "applicationVersion": "1.5.0",
+  "patchVersion": "V30",
+  "id": "pripara-hk-v30",
   "source": {
     "archivePrefix": "prineohk/game/"
   },
   "exe": {
     "path": "Prineo.exe",
     "size": 19853312,
-    "sha256": "2c459f9ed3b9575ac38c8c2afcca5208d04a420ae7f54a1036dd4fc0f9702b18"
+    "sha256": "efb1696bf709872d81232da6f8315ded37d139691db5478b239138dbd36be2ba"
   },
   "profiles": {
     "73ac687bf7335b368c61f4bc294bad3ad3ef5f864de9a6874c1e6e5732d80d49": {
@@ -20,11 +20,11 @@
         "sha256": "73ac687bf7335b368c61f4bc294bad3ad3ef5f864de9a6874c1e6e5732d80d49"
       },
       "payload": {
-        "file": "prineo-base-to-v28.ppd.gz",
-        "size": 5829,
-        "sha256": "3211e856f7319e290011db1148e46b987611613632214a7de2c56b69399fc35b",
-        "uncompressedSize": 22265,
-        "uncompressedSha256": "d355f44d497c93cafac9f3bc55047819692dacd34f7d4a17c9776d9aef3221ca",
+        "file": "prineo-base-to-v30.ppd.gz",
+        "size": 5869,
+        "sha256": "ac89348c5b78aa7352d20b85aec90e30cc1f756f39d6b2ae3882abbe3b117a64",
+        "uncompressedSize": 22284,
+        "uncompressedSha256": "4e62474c14c9eea3d3d373d20fe45146125c20413451b56a7811d2fabac62fcc",
         "compression": "gzip"
       }
     },
@@ -36,11 +36,11 @@
         "sha256": "55d2642b8d3e9d1f979d05152855f155ca90badce7f2879e84fb37f747159766"
       },
       "payload": {
-        "file": "prineo-camfix-to-v28.ppd.gz",
-        "size": 5724,
-        "sha256": "6618d04e2d92b20e0fcfd82e26962f6eeb6fed8498a5549463faaa0cefc9983e",
-        "uncompressedSize": 21959,
-        "uncompressedSha256": "cb3af5bb22ec318b4bddb0e952e20684d7cdd43e64ba78955adb600d08c177a3",
+        "file": "prineo-camfix-to-v30.ppd.gz",
+        "size": 5765,
+        "sha256": "cfde66a76ae3fd18fbf8bdb7d222e16dff4ddb79aabc563de23ad0567665ae62",
+        "uncompressedSize": 21978,
+        "uncompressedSha256": "a3d48bd5a1785940949a4bd39667c63e5ea30555800c0b1c2c67d5e576ac5cdb",
         "compression": "gzip"
       }
     }
@@ -124,13 +124,13 @@
     "v17FriendReceiverNativeCases": 16,
     "v17FriendReceiverFullPostprocessCases": 8,
     "v17FriendDllImageCases": 4,
-    "mySenderUnchangedFromV15": true,
+    "mySenderUnchangedFromV15": false,
     "nativeStartupAndFriendInputRetained": true,
     "v18DreamEntryScanSkipped": true,
     "v19DreamPostplayUserConfirmed": true,
     "v20DreamBrightnessPercent": 100,
     "v20BrightnessNewOutputUserConfirmed": false,
-    "endQrEnabled": true,
+    "endQrEnabled": false,
     "experimentalFullscreenFadeIncluded": false,
     "v22CharaMakeHairFirst": true,
     "v22NameAndFaceChangeSkipped": true,
@@ -158,7 +158,24 @@
     "v28ForceJewlie": false,
     "v28NativeAppearanceDecision": true,
     "v28AppearanceFailurePreservesFirstShopItem": true,
-    "v28GameTested": false
+    "v28GameTested": false,
+    "v29PrintedRewardFieldsPreserved": true,
+    "v29RewardSourceByteStart": 4,
+    "v29RewardByteCount": 12,
+    "v29ProfileFieldsOutsideRewardRegionPreserved": true,
+    "v29OriginalPrintSourcePreserved": true,
+    "v29OriginalPrintCachePreserved": true,
+    "v29NativePackRetained": true,
+    "v29LoginParserUnchanged": true,
+    "v29FriendSenderUnchanged": true,
+    "v29NewPrintOnly": true,
+    "v29RetroactiveOldTicketRepair": false,
+    "v29NativeComparisonCases": 60,
+    "v29GameTested": false,
+    "v30EndQrGuidanceHidden": true,
+    "v30EndQrPanelHidden": true,
+    "v30PrintMyAndFriendQrPreserved": true,
+    "v30GameTested": false
   },
   "privacy": "All source bytes remain in the browser. Only prebuilt delta/static application assets are downloaded. No source, filename or checksum upload or telemetry.",
   "limitations": [
@@ -172,6 +189,9 @@
     "The unsuccessful experimental V21 fullscreen Fade correction is excluded; partial white transitions remain unresolved.",
     "V22 changes CharaMake to start at hairstyle with native full-part availability. Isolated native lifecycle and ABI checks passed; a V22 normal-game playthrough is not yet user-confirmed. Stamp-rally ownership and entrance-retention debug options are not forced.",
     "V24 retains the base Print/DreamPrint before BuyNew coins. GodLive is retained for TV live only in the supported current menu routes. Paid Shop may enter CharaMake when the first question is accepted; only additional purchases are printed afterward. Reordered V24 play has not been user-confirmed.",
-    "V28 prepares the native TV lottery before GodLive, preserves its first Shop item and native five-note pool, and connects item-note icons. Native item-linked appearance and guarantee branches remain active; there is no custom force100, high-rarity retry or new random winner selection. In-game V28 play is not yet user-confirmed."
+    "V28 prepares the native TV lottery before GodLive, preserves its first Shop item and native five-note pool, and connects item-note icons. Native item-linked appearance and guarantee branches remain active; there is no custom force100, high-rarity retry or new random winner selection. In-game V28 play is not yet user-confirmed.",
+    "V29 copies original Print reward bytes 4 through 15 into the HK App MyTicket body immediately before native packing. Native login, Friend input, Print source/cache and the other profile fields remain unchanged. This applies to newly printed tickets, not automatic repair of old QR images. Offline native comparison passed 60 cases; an actual V29 game Print/scan is not yet user-confirmed.",
+    "V30 hides the End-screen HK app QR and its related instruction/panel nodes while retaining MyTicket and Friend QR generation in Print. Native End timeout/completion and its other display elements remain unchanged. Actual V30 screen rendering is not yet user-confirmed.",
+    "When using automatic game reconnection in the separate PriPara HK Supporter, use a V30-aware supporter version 2.3.1 or later. The game's native QR-reader request protocol is unchanged."
   ]
 }
