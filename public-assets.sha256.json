@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "pripara-arcade-patcher",
-  "applicationVersion": "2.0.1",
+  "applicationVersion": "2.0.2",
   "patchVersion": "V31",
   "files": [
     {
@@ -11,13 +11,13 @@
     },
     {
       "path": "app.js",
-      "size": 12531,
-      "sha256": "245cb8d41f8ee42bdc1436c014a745063febe0e4a28841ef2a49357d28abc94d"
+      "size": 13577,
+      "sha256": "b78c7fb8f5987ebe81c5c50c328c319920fa30783f4e418d6aca83fb16d26dd4"
     },
     {
       "path": "data/patch-manifest.json",
       "size": 8269,
-      "sha256": "ef7e96eb9631cdc7a715ac9cd7fba228429390bd7dde5e1b0389fac0e9f9c325"
+      "sha256": "1d820798c1c7a20c2da0efac4158d2bee3b1c58358584630e6ece5f9e99ecf46"
     },
     {
       "path": "data/prineo-base-to-v31.ppd.gz",
@@ -41,18 +41,18 @@
     },
     {
       "path": "index.html",
-      "size": 8800,
-      "sha256": "c5f7f327f05068ad38d4e630a279d9646a1451b570476dcd538f0875dc49e633"
+      "size": 8742,
+      "sha256": "eb484185da8db45548fc894d4db20d556379e4300ead64c1503abbb4c8227211"
     },
     {
       "path": "release.js",
       "size": 362,
-      "sha256": "552d289e411f2c78e792830ed5744af7bb10ef2fc5d6e01d0570df5f3e27be52"
+      "sha256": "dbfe47ea420f08904eb3274fc0c7ea04c621368201b32ac483cdd53d965a5476"
     },
     {
       "path": "style.css",
-      "size": 10619,
-      "sha256": "1715a20401ec29333de48f4ea973bb8b10e2aff9cb27b3d2474503f56b84902e"
+      "size": 10440,
+      "sha256": "560e3b7b5162a73e9851c2a07867ac76048896e0331ee99f0ac9a926d3884967"
     },
     {
       "path": "worker.js",

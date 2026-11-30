@@ -1,9 +1,10 @@
 // The selected EXE stays in a local Worker. Only bundled patch assets are fetched.
-import {APP_VERSION,PATCH_VERSION,SOURCE_EXE_SHA256,SOURCE_EXE_SIZE,TARGET_EXE_SHA256} from './release.js';
+import {APP_VERSION,PATCH_VERSION,SOURCE_EXE_SHA256,SOURCE_EXE_SIZE,TARGET_EXE_SHA256,TARGET_EXE_SIZE} from './release.js';
 
 const $=selector=>document.querySelector(selector);
 const state={file:null,revision:0,sequence:0,ready:false,busy:false,worker:null,active:null,
   verifiedRevision:-1,inspection:null,resultUrl:null,phase:'boot',lastStage:''};
+const downloadUrls=new Map();
 
 function size(bytes){
   if(!Number.isFinite(bytes)||bytes<0)return '확인 중';
@@ -17,8 +18,8 @@ function log(message,kind=''){
   list.scrollTop=list.scrollHeight;
 }
 function clearResult(){
-  if(state.resultUrl)URL.revokeObjectURL(state.resultUrl);
-  state.resultUrl=null;$('#result').hidden=true;$('#download').removeAttribute('href');
+  // An already started download keeps its URL briefly even if the form resets.
+  state.resultUrl=null;$('#result').hidden=true;
   $('#result-hash').textContent='';$('#result-message').textContent='';$('#output-size').textContent='검사 후 표시';
 }
 function clearVerification(){
@@ -56,23 +57,48 @@ function progress(data){
   if(data.message)status(data.message);
   if(data.stage!==state.lastStage&&data.message){log(data.message);state.lastStage=data.stage;}
 }
+function releaseDownload(url){
+  const timer=downloadUrls.get(url);
+  if(timer!==undefined)clearTimeout(timer);
+  downloadUrls.delete(url);URL.revokeObjectURL(url);
+  if(state.resultUrl===url)state.resultUrl=null;
+}
+function downloadExe(blob){
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(blob);
+  downloadUrls.set(url,setTimeout(()=>releaseDownload(url),60000));
+  try{
+    link.href=url;link.download='Prineo.exe';link.hidden=true;
+    document.body.append(link);link.click();return url;
+  }catch(error){releaseDownload(url);throw error;}
+  finally{link.remove();}
+}
 function complete(data){
   const blob=data.blob;
   const outputs=data.report?.outputs||data.changedFiles||[];
   const output=outputs[0];
   if(!(blob instanceof Blob)||data.filename!=='Prineo.exe'||outputs.length!==1||
-     output?.sha256!==TARGET_EXE_SHA256||output.size!==blob.size){
+     output?.sha256!==TARGET_EXE_SHA256||output.size!==TARGET_EXE_SIZE||blob.size!==TARGET_EXE_SIZE){
     fail('완성된 EXE의 검사 정보를 확인하지 못했습니다. 원본을 다시 확인해 주세요.');return;
   }
   const seconds=Math.max(0,(performance.now()-state.active.startedAt)/1000);
-  clearResult();state.resultUrl=URL.createObjectURL(blob);
-  const link=$('#download');link.href=state.resultUrl;link.download='Prineo.exe';
+  clearResult();
   $('#result-hash').textContent=output.sha256;$('#output-size').textContent=size(blob.size);
-  $('#result-message').textContent=`${size(blob.size)} · 처리 ${seconds.toFixed(1)}초. 아래 버튼으로 Prineo.exe를 저장하세요.`;
-  $('#result').hidden=false;$('#progress').value=100;$('#state-badge').textContent='저장 준비';
+  $('#result').hidden=false;$('#progress').value=100;
   state.busy=false;state.active=null;state.phase='complete';
-  status('원본·차분·완성 EXE 검사를 마쳤습니다. 패치된 EXE를 저장할 수 있습니다.','success');
-  sourceStatus('원본 SHA-256 일치 · 패치 완료','success');log('완성 EXE SHA-256 확인 완료','success');refresh();
+  sourceStatus('원본 SHA-256 일치 · 패치 완료','success');
+  log('완성 EXE SHA-256 확인 완료','success');refresh();
+  try{state.resultUrl=downloadExe(blob);}
+  catch{
+    $('#state-badge').textContent='다운로드 확인';
+    $('#result-message').textContent='패치는 완료됐지만 자동 다운로드를 시작하지 못했습니다.';
+    status('브라우저의 다운로드 설정을 확인한 뒤 EXE 패치하기를 다시 눌러 주세요.','error');
+    log('자동 다운로드를 시작하지 못했습니다.','error');return;
+  }
+  $('#result-message').textContent=`${size(blob.size)} · 처리 ${seconds.toFixed(1)}초. Prineo.exe 다운로드를 시작했습니다.`;
+  $('#state-badge').textContent='다운로드 시작';
+  status('패치와 검증을 마치고 EXE 다운로드를 시작했습니다. 브라우저의 다운로드 목록을 확인해 주세요.','success');
+  log('패치된 Prineo.exe 다운로드 시작','success');
 }
 function terminateWorker(){
   state.worker?.terminate();state.worker=null;state.ready=false;state.active=null;state.busy=false;
@@ -160,10 +186,7 @@ $('#clear').addEventListener('click',()=>{
   sourceStatus('파일을 선택하면 SHA-256을 자동으로 확인합니다.');status('선택한 원본과 작업 결과를 정리했습니다.');
   try{startWorker();}catch{fail('처리기를 다시 준비하지 못했습니다. 새로고침해 주세요.');}refresh();
 });
-$('#download').addEventListener('click',()=>{
-  if(state.resultUrl){status('EXE 저장을 시작했습니다. 브라우저의 다운로드 목록을 확인해 주세요.','success');log('패치된 Prineo.exe 저장 시작');}
-});
-window.addEventListener('beforeunload',()=>{terminateWorker();if(state.resultUrl)URL.revokeObjectURL(state.resultUrl);});
+window.addEventListener('beforeunload',()=>{terminateWorker();for(const url of [...downloadUrls.keys()])releaseDownload(url);});
 
 $('#expected-hash').textContent=SOURCE_EXE_SHA256;$('#expected-size').textContent=SOURCE_EXE_SIZE.toLocaleString()+' 바이트';
 $('#target-hash').textContent=TARGET_EXE_SHA256;$('#web-version').textContent=`웹패처 ${APP_VERSION} · 게임 패치 ${PATCH_VERSION}`;

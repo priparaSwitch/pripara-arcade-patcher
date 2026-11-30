@@ -8,7 +8,7 @@ import {SOURCE_EXE_SHA256,SOURCE_EXE_SIZE} from '../web/release.js';
 const site=new URL('../web/',import.meta.url);
 test('published assets match the active raw EXE release and complete inventory',async()=>{
   const report=await verifySite();
-  assert.equal(report.version,'2.0.1');assert.equal(report.patch,'V31');assert.equal(report.patchBytes,5990);
+  assert.equal(report.version,'2.0.2');assert.equal(report.patch,'V31');assert.equal(report.patchBytes,5990);
   assert.equal(report.sourceExeSha256,SOURCE_EXE_SHA256);assert.equal(report.sourceExeSize,SOURCE_EXE_SIZE);
   assert.equal(report.inputFormat,'raw-exe');assert.equal(report.outputFormat,'raw-exe');
 });
@@ -51,6 +51,7 @@ test('expected original SHA is visible and the page has only an EXE file picker'
   assert.equal(pickers.length,1);assert.match(pickers[0],/accept="[^"\n]*\.exe/);
   assert.ok(!/<input\b[^>]*id="(?:install-path|patch-settings|patch-exe)"/.test(html));
   assert.ok(!html.includes('wasm-unsafe-eval'));
+  assert.ok(!/\bid="download"/.test(html),'The separate bottom save button must be absent');
 });
 
 test('Pages publishes web only with checks and no server or installed packages',async()=>{
