@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "applicationVersion": "2.0.0",
-  "patchVersion": "V30",
-  "id": "pripara-hk-v30",
+  "applicationVersion": "2.0.1",
+  "patchVersion": "V31",
+  "id": "pripara-hk-v31",
   "source": {
     "path": "Prineo.exe",
     "size": 19831808,
@@ -11,7 +11,7 @@
   "exe": {
     "path": "Prineo.exe",
     "size": 19853312,
-    "sha256": "efb1696bf709872d81232da6f8315ded37d139691db5478b239138dbd36be2ba"
+    "sha256": "488f32d5815d451c0a485efb20de7035f71bbea298c0081dedf1d3c5105d6759"
   },
   "profiles": {
     "73ac687bf7335b368c61f4bc294bad3ad3ef5f864de9a6874c1e6e5732d80d49": {
@@ -22,11 +22,11 @@
         "sha256": "73ac687bf7335b368c61f4bc294bad3ad3ef5f864de9a6874c1e6e5732d80d49"
       },
       "payload": {
-        "file": "prineo-base-to-v30.ppd.gz",
-        "size": 5869,
-        "sha256": "ac89348c5b78aa7352d20b85aec90e30cc1f756f39d6b2ae3882abbe3b117a64",
-        "uncompressedSize": 22284,
-        "uncompressedSha256": "4e62474c14c9eea3d3d373d20fe45146125c20413451b56a7811d2fabac62fcc",
+        "file": "prineo-base-to-v31.ppd.gz",
+        "size": 5990,
+        "sha256": "3a3bee0197d4c2b42561f445a134d0a2224f72669eba404b1210b6ee62a30042",
+        "uncompressedSize": 22320,
+        "uncompressedSha256": "1d62039103ed1f7fd64c68b30cf42e32d67f2e6072749c6e68053a03b3c979ee",
         "compression": "gzip"
       }
     }
@@ -99,7 +99,15 @@
     "directQrOnly": true,
     "exeOnlyInput": true,
     "exeOnlyOutput": true,
-    "settingsFilesModified": false
+    "settingsFilesModified": false,
+    "v31DirectExecutableConsoleFix": true,
+    "v31V30FeaturesPreserved": true,
+    "v31NativeInstructionCases": 256,
+    "v31NativeASLRBases": 4,
+    "v31HelperCompatibilityCases": 12,
+    "v31BrowserWorkflowTested": false,
+    "v31DirectExeFriendReturnUserConfirmed": true,
+    "v31FullPlaythroughUserConfirmed": false
   },
   "privacy": "The selected executable remains in the browser. Only the same-origin static manifest/delta are downloaded; no source bytes, filename, checksum or telemetry upload.",
   "limitations": [
@@ -115,9 +123,10 @@
     "V28 prepares the native TV lottery before GodLive, preserves its first Shop item and native five-note pool, and connects item-note icons. Native item-linked appearance and guarantee branches remain active; there is no custom force100, high-rarity retry or new random winner selection. In-game V28 play is not yet user-confirmed.",
     "V29 copies original Print reward bytes 4 through 15 into the HK App MyTicket body immediately before native packing. Native login, Friend input, Print source/cache and the other profile fields remain unchanged. This applies to newly printed tickets, not automatic repair of old QR images. Offline native comparison passed 60 cases; an actual V29 game Print/scan is not yet user-confirmed.",
     "V30 hides the End-screen HK app QR and its related instruction/panel nodes while retaining MyTicket and Friend QR generation in Print. Native End timeout/completion and its other display elements remain unchanged. Actual V30 screen rendering is not yet user-confirmed.",
-    "When using automatic game reconnection in the separate PriPara HK Supporter, use a V30-aware supporter version 2.3.1 or later. The game's native QR-reader request protocol is unchanged.",
+    "When using automatic game reconnection in the separate PriPara HK Supporter, use supporter version 2.3.2 or later. The game's native QR-reader request protocol is unchanged.",
     "Only the exact published original executable SHA-256 and byte size are accepted. RAR archives, settings and other game files are neither read nor generated.",
-    "The patched game still needs its existing original game files and QRReader.dll. This EXE-only patcher does not inspect, generate or replace those dependencies."
+    "The patched game still needs its existing original game files and QRReader.dll. This EXE-only patcher does not inspect, generate or replace those dependencies.",
+    "V31 preserves the V30 game flow and QR behavior and includes only the separately verified native console-output maintenance fix. The user confirmed direct EXE startup and Friend-screen confirm/next returning to Coordinate. A full playthrough has not been confirmed."
   ],
   "outputPolicy": {
     "gameFilesOnly": true,

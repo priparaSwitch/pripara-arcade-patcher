@@ -65,7 +65,7 @@ test('unverified or modified cached bytes cannot download a payload',async()=>{
   }finally{globalThis.fetch=previous;}
 });
 
-test('bundled payload identity remains V30 and no complete EXE is published',async()=>{
+test('bundled payload identity remains V31 and no complete EXE is published',async()=>{
   const m=await manifest(),profile=m.profiles[SOURCE_EXE_SHA256];
   const packed=new Uint8Array(await readFile(new URL('../web/data/'+profile.payload.file,import.meta.url)));
   assert.equal(packed.length,profile.payload.size);assert.equal(new Sha256().update(packed).digest(),profile.payload.sha256);

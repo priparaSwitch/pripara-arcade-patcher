@@ -8,7 +8,7 @@ import {SOURCE_EXE_SHA256,SOURCE_EXE_SIZE} from '../web/release.js';
 const site=new URL('../web/',import.meta.url);
 test('published assets match the active raw EXE release and complete inventory',async()=>{
   const report=await verifySite();
-  assert.equal(report.version,'2.0.0');assert.equal(report.patch,'V30');assert.equal(report.patchBytes,5869);
+  assert.equal(report.version,'2.0.1');assert.equal(report.patch,'V31');assert.equal(report.patchBytes,5990);
   assert.equal(report.sourceExeSha256,SOURCE_EXE_SHA256);assert.equal(report.sourceExeSize,SOURCE_EXE_SIZE);
   assert.equal(report.inputFormat,'raw-exe');assert.equal(report.outputFormat,'raw-exe');
 });
@@ -40,7 +40,7 @@ test('manifest requests are credential-free local GETs with no request body',asy
     assert.equal(options.method,'GET');assert.equal(options.redirect,'error');assert.equal(options.credentials,'omit');
     assert.equal(options.body,undefined);return new Response(await readFile(url));
   };
-  try{assert.equal((await loadManifest()).patchVersion,'V30');assert.equal(calls,1);}
+  try{assert.equal((await loadManifest()).patchVersion,'V31');assert.equal(calls,1);}
   finally{globalThis.fetch=previous;}
 });
 

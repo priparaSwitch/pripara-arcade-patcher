@@ -13,7 +13,7 @@
 <body>
   <header class="top">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">P</span><span>PriPara <b>ARCADE PATCHER</b></span></a>
-    <span class="badge">V30 · EXE 전용</span>
+    <span class="badge">V31 · EXE 전용</span>
   </header>
   <main>
     <section class="intro">
@@ -49,19 +49,20 @@
           <div class="hint">파일 크기와 SHA-256이 지원 원본과 일치해야 패치할 수 있습니다. 원본 파일은 그대로 유지되며 선택한 EXE의 내용·파일명·검사값은 서버로 전송하지 않습니다.</div>
         </section>
         <section class="panel">
-          <div class="section-title"><span class="step">02</span><div><h2>게임 패치 V30</h2><p>원본 확인 후 다음 내용을 적용합니다.</p></div></div>
+          <div class="section-title"><span class="step">02</span><div><h2>게임 패치 V31</h2><p>원본 확인 후 다음 내용을 적용합니다.</p></div></div>
           <ul class="feature-list">
+            <li>표준 출력이 닫혀 있거나 유효하지 않으면 디버그 출력을 건너뛰어 EXE 직접 실행 중의 CRT 종료를 방지합니다.</li>
             <li>End 화면의 HK QR과 관련 안내 숨김</li>
             <li>마이티켓 획득 아이템 보존 · 마이티켓·우정티켓 QR 출력</li>
             <li>기본 인쇄 → 추가구매·코인 → 추가 쇼핑 → 선택 파츠 변경 → 추가 인쇄</li>
             <li>TV 라이브의 원 추첨·쥬리 등장 조건과 신급 노트 아이템 표시</li>
             <li>드림시어터 진행 · 드림티켓 밝기 100% · 전체 파츠 선택</li>
           </ul>
-          <p class="subnote patch-note">게임 패치 V30은 이전 버전과 같습니다. 이번 웹패처는 원본 EXE 확인과 EXE 저장으로 구성을 간소화했습니다. <span class="pill">실게임 확인 범위는 README 참고</span></p>
+          <p class="subnote patch-note">표준 출력이 닫혀 있거나 유효하지 않으면 디버그 출력을 건너뛰어 EXE 직접 실행 중의 CRT 종료를 방지합니다. <span class="pill">실게임 확인 범위는 README 참고</span></p>
           <details>
             <summary>완성 EXE 검사값</summary>
             <p>패치 데이터와 완성된 EXE의 SHA-256도 확인한 뒤 저장 버튼을 표시합니다.</p>
-            <code id="target-hash" class="hash-value">efb1696bf709872d81232da6f8315ded37d139691db5478b239138dbd36be2ba</code>
+            <code id="target-hash" class="hash-value">488f32d5815d451c0a485efb20de7035f71bbea298c0081dedf1d3c5105d6759</code>
           </details>
         </section>
         <section class="panel">
@@ -73,7 +74,7 @@
       <aside>
         <section class="summary panel">
           <p class="eyebrow">작업 요약</p><h2>EXE 패치</h2>
-          <ul><li>원본 크기·SHA-256 확인</li><li>V30 차분 적용</li><li>완성 EXE SHA-256 확인</li></ul>
+          <ul><li>원본 크기·SHA-256 확인</li><li>V31 차분 적용</li><li>완성 EXE SHA-256 확인</li></ul>
           <div class="totals">
             <div><span>선택한 원본</span><strong id="source-size">선택 안 함</strong></div>
             <div><span>출력 파일</span><strong>Prineo.exe</strong></div>
@@ -84,7 +85,7 @@
           <button id="build" class="secondary" type="button" disabled>EXE 패치하기</button>
           <button id="cancel" class="plain" type="button" hidden>작업 취소</button>
           <button id="clear" class="plain" type="button">선택 및 결과 정리</button>
-          <p id="web-version" class="micro">웹패처 2.0.0 · 게임 패치 V30</p>
+          <p id="web-version" class="micro">웹패처 2.0.1 · 게임 패치 V31</p>
         </section>
       </aside>
     </div>
@@ -99,7 +100,7 @@
         <span class="hash-label">완성 EXE SHA-256</span><code id="result-hash" class="hash-value"></code>
         <a id="download" class="primary download" download="Prineo.exe">패치된 EXE 저장</a>
       </div>
-      <details><summary>처리 방식과 지원 범위</summary><p>선택한 원본 EXE는 브라우저 안에서 읽고 검사합니다. 패치 데이터는 같은 사이트에서 내려받으며, 원본 내용·파일명·검사값을 보내는 업로드 요청은 없습니다. 선택한 EXE를 실행하지 않습니다. 원본과 차분, 완성 EXE의 검사값이 일치해야 결과를 저장할 수 있습니다.</p><p>홍콩판의 일부 진행·인쇄 기능을 복원하는 패치입니다. 원래 시작 스캔과 우정티켓 입력 제한은 유지하며, 일본판 전체를 구현하지 않습니다. 이전 마이티켓 출력·로그인과 드림 진행의 사용자 확인을 V30 전체 플레이 확인으로 확대하지 않습니다. 일부 화면 전환의 흰 효과 문제는 미해결입니다.</p></details>
+      <details><summary>처리 방식과 지원 범위</summary><p>선택한 원본 EXE는 브라우저 안에서 읽고 검사합니다. 패치 데이터는 같은 사이트에서 내려받으며, 원본 내용·파일명·검사값을 보내는 업로드 요청은 없습니다. 선택한 EXE를 실행하지 않습니다. 원본과 차분, 완성 EXE의 검사값이 일치해야 결과를 저장할 수 있습니다.</p><p>홍콩판의 일부 진행·인쇄 기능을 복원하는 패치입니다. 원래 시작 스캔과 우정티켓 입력 제한은 유지하며, 일본판 전체를 구현하지 않습니다. 이전 마이티켓 출력·로그인과 드림 진행의 사용자 확인을 V31 전체 플레이 확인으로 확대하지 않습니다. 일부 화면 전환의 흰 효과 문제는 미해결입니다.</p></details>
     </section>
     <footer>프리파라 아케이드 웹 패처 · 브라우저 로컬 처리 · 원본 업로드 없음</footer>
   </main>

@@ -34,11 +34,11 @@ try{
   const output=new Uint8Array(await result.blob.arrayBuffer());
   check('raw executable output name and MIME',result.filename==='Prineo.exe'&&result.blob.type==='application/octet-stream');
   check('one executable output without ZIP or sidecar',result.changedFiles.length===1&&result.changedFiles[0].path==='Prineo.exe');
-  check('entire patched file matches pinned V30 hash and size',output.length===TARGET_EXE_SIZE&&digest(output)===TARGET_EXE_SHA256);
+  check('entire patched file matches pinned V31 hash and size',output.length===TARGET_EXE_SIZE&&digest(output)===TARGET_EXE_SHA256);
   check('output is PE bytes rather than ZIP wrapping',output[0]===0x4d&&output[1]===0x5a);
   check('source memory retained',digest(original)===originalHash&&digest(context.sourceBytes)===originalHash);
   check('no file content upload',result.report.uploadedBytes===0);
-  assert.deepEqual(downloads,['prineo-base-to-v30.ppd.gz']);
+  assert.deepEqual(downloads,['prineo-base-to-v31.ppd.gz']);
 
   const altered=original.slice();altered[altered.length-1]^=1;
   let before=downloads.length;
@@ -87,7 +87,7 @@ try{
   replies=await send('build',11,file(original));
   const completed=replies.at(-1);
   check('actual worker completes the approved raw executable workflow',completed?.type==='complete'&&completed?.filename==='Prineo.exe');
-  check('actual worker output is the exact V30 executable',completed.blob.type==='application/octet-stream'&&digest(new Uint8Array(await completed.blob.arrayBuffer()))===TARGET_EXE_SHA256);
+  check('actual worker output is the exact V31 executable',completed.blob.type==='application/octet-stream'&&digest(new Uint8Array(await completed.blob.arrayBuffer()))===TARGET_EXE_SHA256);
 
   check('original file on disk is unchanged',digest(await readFile(path))===originalHash);
   const directory=new URL('../.local-tests/',import.meta.url);await mkdir(directory,{recursive:true});
@@ -99,7 +99,7 @@ try{
     uploadedBytes:0,sourceMemoryUnchanged:true,sourceFileUnchanged:true,downloads,
     checks:passed,checkCount:passed.length,elapsedMs:Math.round(performance.now()-start),
     gameExecuted:false,browserUiTested:false,
-    scope:'Actual supplied original EXE -> whole-file SHA gate -> raw V30 EXE; real worker control flow and selected-source/cache rejection; no game execution or browser UI claim.'};
+    scope:'Actual supplied original EXE -> whole-file SHA gate -> raw V31 EXE; real worker control flow and selected-source/cache rejection; no game execution or browser UI claim.'};
   await writeFile(new URL('real-exe-proof.json',directory),JSON.stringify(proof,null,2)+'\n');
   console.log(JSON.stringify(proof,null,2));
 }finally{globalThis.fetch=previous;}

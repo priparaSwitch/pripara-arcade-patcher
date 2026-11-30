@@ -26,7 +26,7 @@ export function validateManifest(manifest){
      !Array.isArray(manifest.outputPaths)||manifest.outputPaths.length!==1||manifest.outputPaths[0]!=='Prineo.exe')
     fail('MANIFEST_SOURCE','지원 원본 EXE의 기준이 올바르지 않습니다.');
   const payload=profile.payload;
-  if(!payload||payload.file!=='prineo-base-to-v30.ppd.gz'||payload.compression!=='gzip'||
+  if(!payload||payload.file!=='prineo-base-to-v31.ppd.gz'||payload.compression!=='gzip'||
      !Number.isSafeInteger(payload.size)||payload.size<=0||payload.size>8*1024*1024||
      !Number.isSafeInteger(payload.uncompressedSize)||payload.uncompressedSize<88||payload.uncompressedSize>8*1024*1024||
      !hashPattern.test(payload.sha256)||!hashPattern.test(payload.uncompressedSha256))
