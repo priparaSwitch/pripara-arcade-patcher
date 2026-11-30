@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "pripara-arcade-patcher",
-  "applicationVersion": "1.5.0",
+  "applicationVersion": "2.0.0",
   "patchVersion": "V30",
   "files": [
     {
@@ -11,18 +11,13 @@
     },
     {
       "path": "app.js",
-      "size": 17690,
-      "sha256": "26454278d3a4c603ea332cf8d6cc83f7c1d8e322755110b5d686718cdf709812"
-    },
-    {
-      "path": "data/config-rules.json",
-      "size": 1257,
-      "sha256": "2c38f349579385684627ce222f358c5b0e8dc05782a05719d1b9c7ba34bb0335"
+      "size": 12531,
+      "sha256": "245cb8d41f8ee42bdc1436c014a745063febe0e4a28841ef2a49357d28abc94d"
     },
     {
       "path": "data/patch-manifest.json",
-      "size": 9808,
-      "sha256": "d71e06313c009ea0dbaaae42f877f44b4b950f8fe715b3a3ae8d2ed9eb852554"
+      "size": 7677,
+      "sha256": "ab0d9838bf411ed75194996fcd58e0a933a1999c8537be29cd8408806058af3b"
     },
     {
       "path": "data/prineo-base-to-v30.ppd.gz",
@@ -30,19 +25,9 @@
       "sha256": "ac89348c5b78aa7352d20b85aec90e30cc1f756f39d6b2ae3882abbe3b117a64"
     },
     {
-      "path": "data/prineo-camfix-to-v30.ppd.gz",
-      "size": 5765,
-      "sha256": "cfde66a76ae3fd18fbf8bdb7d222e16dff4ddb79aabc563de23ad0567665ae62"
-    },
-    {
       "path": "engine/apply-prineo-delta.mjs",
       "size": 3720,
       "sha256": "7d871fabfbc6f3f34037fafee3f31f6e07696e56b1e19f4e5d8a8388f7c85c28"
-    },
-    {
-      "path": "engine/config-patch.mjs",
-      "size": 3744,
-      "sha256": "5d7de49ce2b322b3ed264a3a4e0efeb83595481f2160b9d23c8af284bca4993f"
     },
     {
       "path": "engine/hash.js",
@@ -51,78 +36,28 @@
     },
     {
       "path": "engine/patch.js",
-      "size": 12704,
-      "sha256": "46042193016258ab8cec4b7c0461ca76a877c3603106c47d34fd2a66084748e8"
-    },
-    {
-      "path": "engine/rar-select.js",
-      "size": 18402,
-      "sha256": "b4ae0e7378bbac8d29400fd454a6ea134eae27bfc05a632e46889df69fa99d9c"
-    },
-    {
-      "path": "engine/vendor/unrar/Extractor.js",
-      "size": 6674,
-      "sha256": "4e6ac19f6adda919248066c361137927e2add5b366087792348eb4737c54255e"
-    },
-    {
-      "path": "engine/vendor/unrar/LICENSE-MIT.txt",
-      "size": 1056,
-      "sha256": "263ab8403cf8651aeff39ce72202a2d8a07eb29e3c37a7190cc6e2e3c0e8da36"
-    },
-    {
-      "path": "engine/vendor/unrar/LICENSE-UnRAR.txt",
-      "size": 718,
-      "sha256": "2933572c0589934d80bc868cd37a15ae44791f2ba53927108791da6105b0bfad"
-    },
-    {
-      "path": "engine/vendor/unrar/README.txt",
-      "size": 1738,
-      "sha256": "340c6e1556323de9b5590a03a86674c305f9a40f50741c16cc6cdc415c8146c5"
-    },
-    {
-      "path": "engine/vendor/unrar/SELECTED_ADAPTER.txt",
-      "size": 1079,
-      "sha256": "7684de09b6a749bf9cbada5b1d829b3c9ed045803c425941e8a374f9f5fbec07"
-    },
-    {
-      "path": "engine/vendor/unrar/selected-core.js",
-      "size": 5578,
-      "sha256": "c8e4b84fecddfb33efdc5afb9ad6824203a30e1da9e2c5ebb0f9780901d63b9e"
-    },
-    {
-      "path": "engine/vendor/unrar/unrar.js",
-      "size": 65577,
-      "sha256": "537e53423523a839706edfb5c89057bcbe6fd7c1c9decfa489c7500615eaa660"
-    },
-    {
-      "path": "engine/vendor/unrar/unrar.wasm",
-      "size": 207593,
-      "sha256": "c7d79f869196e3c79c053ba74a8f629116de8293a94f60cc851bbcd7977d0c2b"
-    },
-    {
-      "path": "engine/zip.js",
-      "size": 4361,
-      "sha256": "875f8df6881184927b1e68e8f230728bb6d2a1d737ec4ab70ab6086f0126c722"
+      "size": 7256,
+      "sha256": "5fa25968a77cef0bc4b6f565797640cb273fb5750e7cea27133711369b5dc4b1"
     },
     {
       "path": "index.html",
-      "size": 11108,
-      "sha256": "ad286d2f88764f28a00fdb80c3f98be750343f4178eef9ee40d25703951fa1dd"
+      "size": 8521,
+      "sha256": "2731dd7658252d9044adfeba51d525f80d1b6e49bf5b4a90c9d9cf6012bfeafb"
     },
     {
       "path": "release.js",
-      "size": 281,
-      "sha256": "771c77df913f0d0f8ce7dfbd7a1e2e61dfe249dc8c57c04be3b0778ebecaf1a3"
+      "size": 362,
+      "sha256": "4091d66d7b365fbca01ba35671e3fe8e5c0f037e800157068c6b488bba14df8b"
     },
     {
       "path": "style.css",
-      "size": 9394,
-      "sha256": "ea6e2ce9bcccfe99f3daa18ef558813116e958cc3d07d23dae9616d215e4c4bf"
+      "size": 10619,
+      "sha256": "1715a20401ec29333de48f4ea973bb8b10e2aff9cb27b3d2474503f56b84902e"
     },
     {
       "path": "worker.js",
-      "size": 2086,
-      "sha256": "3648bc9ac0f370b9baf8395e4104736e98431586ae853a4396016e1cc3151f6f"
+      "size": 2657,
+      "sha256": "ede4d7d0e0e2eddd16f05e7cbee28edb9983ffe280832feec3cbf8f3f2ad3c10"
     }
   ]
 }

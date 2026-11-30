@@ -1,10 +1,12 @@
 {
-  "schemaVersion": 1,
-  "applicationVersion": "1.5.0",
+  "schemaVersion": 2,
+  "applicationVersion": "2.0.0",
   "patchVersion": "V30",
   "id": "pripara-hk-v30",
   "source": {
-    "archivePrefix": "prineohk/game/"
+    "path": "Prineo.exe",
+    "size": 19831808,
+    "sha256": "73ac687bf7335b368c61f4bc294bad3ad3ef5f864de9a6874c1e6e5732d80d49"
   },
   "exe": {
     "path": "Prineo.exe",
@@ -13,7 +15,7 @@
   },
   "profiles": {
     "73ac687bf7335b368c61f4bc294bad3ad3ef5f864de9a6874c1e6e5732d80d49": {
-      "name": "RAR original / LAA baseline",
+      "name": "Supported original Prineo.exe",
       "source": {
         "path": "Prineo.exe",
         "size": 19831808,
@@ -27,93 +29,11 @@
         "uncompressedSha256": "4e62474c14c9eea3d3d373d20fe45146125c20413451b56a7811d2fabac62fcc",
         "compression": "gzip"
       }
-    },
-    "55d2642b8d3e9d1f979d05152855f155ca90badce7f2879e84fb37f747159766": {
-      "name": "Existing camera-compatibility baseline",
-      "source": {
-        "path": "Prineo.exe",
-        "size": 19832320,
-        "sha256": "55d2642b8d3e9d1f979d05152855f155ca90badce7f2879e84fb37f747159766"
-      },
-      "payload": {
-        "file": "prineo-camfix-to-v30.ppd.gz",
-        "size": 5765,
-        "sha256": "cfde66a76ae3fd18fbf8bdb7d222e16dff4ddb79aabc563de23ad0567665ae62",
-        "uncompressedSize": 21978,
-        "uncompressedSha256": "a3d48bd5a1785940949a4bd39667c63e5ea30555800c0b1c2c67d5e576ac5cdb",
-        "compression": "gzip"
-      }
     }
   },
-  "targets": [
-    {
-      "path": "system_options.txt",
-      "kind": "config",
-      "size": 495,
-      "sha256": "24b3e458576de5bfb7ca55baa88309939aa6145845d37936e25714b3d10c7623"
-    },
-    {
-      "path": "camera/QRReader.ini",
-      "kind": "config",
-      "size": 200,
-      "sha256": "66e2320781c44680a90abf34308b23e3085651747578479d131c77fe8e9aac9d"
-    },
-    {
-      "path": "media/past/hud/menu/entrance/window/ENT_Window_First.bin",
-      "kind": "companionSource",
-      "size": 1560,
-      "sha256": "2853db9536a75a84a02f1ea07896619a8c7998e2f880b5fdb108659e2e054418"
-    },
-    {
-      "path": "media/past/hud/menu/entrance/window/ENT_Window_First_tex.bin",
-      "kind": "companionSource",
-      "size": 370966,
-      "sha256": "31b958f960c3503fa400600792a893b42015e53073874257ecbb4a510153ec51"
-    },
-    {
-      "path": "QRReader.dll",
-      "kind": "dependency",
-      "size": 75496,
-      "sha256": "3959ced4f2b035e4149c606da4fd39c55d383fa8c4b239bd99c5255dfaa3dfb8"
-    }
-  ],
-  "dependencyChecks": [
-    {
-      "path": "QRReader.dll",
-      "size": 75496,
-      "sha256": "3959ced4f2b035e4149c606da4fd39c55d383fa8c4b239bd99c5255dfaa3dfb8",
-      "output": false,
-      "purpose": "Required original DLL for the raw HK Print QR encoder; verify only, never distribute."
-    }
-  ],
   "outputPaths": [
-    "Prineo.exe",
-    "system_options.txt",
-    "camera/QRReader.ini",
-    "media/hud/menu/entrance/window/ENT_Window_First.bin",
-    "media/hud/menu/entrance/window/ENT_Window_First_tex.bin"
+    "Prineo.exe"
   ],
-  "companionCopies": [
-    {
-      "sourcePath": "media/past/hud/menu/entrance/window/ENT_Window_First.bin",
-      "targetPath": "media/hud/menu/entrance/window/ENT_Window_First.bin",
-      "sourceSize": 1560,
-      "sourceSha256": "2853db9536a75a84a02f1ea07896619a8c7998e2f880b5fdb108659e2e054418"
-    },
-    {
-      "sourcePath": "media/past/hud/menu/entrance/window/ENT_Window_First_tex.bin",
-      "targetPath": "media/hud/menu/entrance/window/ENT_Window_First_tex.bin",
-      "sourceSize": 370966,
-      "sourceSha256": "31b958f960c3503fa400600792a893b42015e53073874257ecbb4a510153ec51"
-    }
-  ],
-  "configRulesFile": "config-rules.json",
-  "cameraPolicy": {
-    "profile": "virtual",
-    "vid": "CAFE",
-    "pid": "0002",
-    "userSelectable": false
-  },
   "state": {
     "v9UserConfirmed": true,
     "v15PrintAndLoginUserConfirmed": true,
@@ -175,16 +95,19 @@
     "v30EndQrGuidanceHidden": true,
     "v30EndQrPanelHidden": true,
     "v30PrintMyAndFriendQrPreserved": true,
-    "v30GameTested": false
+    "v30GameTested": false,
+    "directQrOnly": true,
+    "exeOnlyInput": true,
+    "exeOnlyOutput": true,
+    "settingsFilesModified": false
   },
-  "privacy": "All source bytes remain in the browser. Only prebuilt delta/static application assets are downloaded. No source, filename or checksum upload or telemetry.",
+  "privacy": "The selected executable remains in the browser. Only the same-origin static manifest/delta are downloaded; no source bytes, filename, checksum or telemetry upload.",
   "limitations": [
     "This remains HK with restored native scenes and retained English keyboard fallback, not a full original Japanese arcade build.",
     "Print emits the current eligible profile as a raw HK App MyTicket QR; guest/default profiles retain native Print fallback. General Japanese P-family login is not implemented.",
     "Friend QR is generated from its own original Friend object, not the main player. Native input consumes its supported name, identity, outfit and six appearance fields; this is not a lossless mapping of every Print-only extra field.",
     "Native self-ticket, duplicate-ticket, item/appearance and live-mode selection rules remain active. V17 Friend in-game recognition is not yet user-confirmed.",
-    "QRReader.dll is required and verified from the original archive; it is not included in the output ZIP or hosted on the server.",
-    "Virtual camera registration/capture helper and other Windows prerequisites are separate installation steps.",
+    "Direct QR input uses the separate supporter application. This web patcher does not configure a camera device or modify the original camera VID/PID values.",
     "The earlier V19 Dream route was user-confirmed. V24 changes the order; that reordered flow and the new 100% DreamPrint output are not yet user-confirmed.",
     "The unsuccessful experimental V21 fullscreen Fade correction is excluded; partial white transitions remain unresolved.",
     "V22 changes CharaMake to start at hairstyle with native full-part availability. Isolated native lifecycle and ABI checks passed; a V22 normal-game playthrough is not yet user-confirmed. Stamp-rally ownership and entrance-retention debug options are not forced.",
@@ -192,6 +115,20 @@
     "V28 prepares the native TV lottery before GodLive, preserves its first Shop item and native five-note pool, and connects item-note icons. Native item-linked appearance and guarantee branches remain active; there is no custom force100, high-rarity retry or new random winner selection. In-game V28 play is not yet user-confirmed.",
     "V29 copies original Print reward bytes 4 through 15 into the HK App MyTicket body immediately before native packing. Native login, Friend input, Print source/cache and the other profile fields remain unchanged. This applies to newly printed tickets, not automatic repair of old QR images. Offline native comparison passed 60 cases; an actual V29 game Print/scan is not yet user-confirmed.",
     "V30 hides the End-screen HK app QR and its related instruction/panel nodes while retaining MyTicket and Friend QR generation in Print. Native End timeout/completion and its other display elements remain unchanged. Actual V30 screen rendering is not yet user-confirmed.",
-    "When using automatic game reconnection in the separate PriPara HK Supporter, use a V30-aware supporter version 2.3.1 or later. The game's native QR-reader request protocol is unchanged."
-  ]
+    "When using automatic game reconnection in the separate PriPara HK Supporter, use a V30-aware supporter version 2.3.1 or later. The game's native QR-reader request protocol is unchanged.",
+    "Only the exact published original executable SHA-256 and byte size are accepted. RAR archives, settings and other game files are neither read nor generated.",
+    "The patched game still needs its existing original game files and QRReader.dll. This EXE-only patcher does not inspect, generate or replace those dependencies."
+  ],
+  "outputPolicy": {
+    "gameFilesOnly": true,
+    "includeReadme": false,
+    "includeReport": false,
+    "excludedFiles": [
+      "camera/QRReader.ini",
+      "media/hud/menu/entrance/window/ENT_Window_First.bin",
+      "media/hud/menu/entrance/window/ENT_Window_First_tex.bin"
+    ],
+    "inMemoryInspectionReportRetained": true
+  },
+  "inputKind": "exe"
 }

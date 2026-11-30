@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {listFiles,verifySite} from './verify-site.mjs';
-import {bytesFile,writeZip} from '../web/engine/zip.js';
+import {bytesFile,writeZip} from './package-zip.mjs';
 const root=new URL('../',import.meta.url);
 const status=await verifySite();
 const roots=['.gitignore','.gitattributes','package.json','public-assets.sha256.json','README.md','THIRD_PARTY_NOTICES.md'];

@@ -1,19 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
 import {verifySite,listFiles} from '../scripts/verify-site.mjs';
 import {loadManifest} from '../web/engine/patch.js';
+import {SOURCE_EXE_SHA256,SOURCE_EXE_SIZE} from '../web/release.js';
 
 const site=new URL('../web/',import.meta.url);
-test('published files match the complete integrity inventory and active release manifest',async()=>{
+test('published assets match the active raw EXE release and complete inventory',async()=>{
   const report=await verifySite();
-  assert.equal(report.patch,'V30');assert.equal(report.patchBytes,11634);
+  assert.equal(report.version,'2.0.0');assert.equal(report.patch,'V30');assert.equal(report.patchBytes,5869);
+  assert.equal(report.sourceExeSha256,SOURCE_EXE_SHA256);assert.equal(report.sourceExeSize,SOURCE_EXE_SIZE);
+  assert.equal(report.inputFormat,'raw-exe');assert.equal(report.outputFormat,'raw-exe');
 });
 
-test('all browser module imports, assets and Worker stay inside project subpaths',async()=>{
+test('all browser module imports and Worker resolve inside project subpaths',async()=>{
   const paths=await listFiles(site),known=new Set(paths);
-  const references=[['index.html','./app.js'],['index.html','./style.css'],['app.js','./worker.js'],['engine/patch.js','../data/patch-manifest.json'],['engine/vendor/unrar/selected-core.js','./unrar.wasm']];
+  const references=[['index.html','./app.js'],['index.html','./style.css'],['app.js','./worker.js'],['engine/patch.js','../data/patch-manifest.json']];
   for(const path of paths.filter(p=>/\.(?:js|mjs)$/.test(p))){
     const text=await readFile(new URL(path,site),'utf8');
     for(const match of text.matchAll(/(?:\bfrom\s*|\bimport\s*\()(['"])(\.[^'"]+)\1/g))references.push([path,match[2]]);
@@ -23,15 +25,15 @@ test('all browser module imports, assets and Worker stay inside project subpaths
   for(const base of ['https://example.github.io/pripara-arcade-patcher/','https://example.github.io/','http://127.0.0.1:18092/pripara-arcade-patcher/']){
     const root=new URL(base);
     for(const [source,relative] of references){
-      assert.ok(relative.startsWith('.'),`Not relative: ${relative}`);
+      assert.ok(relative.startsWith('.'));
       const url=new URL(relative,new URL(source,root));
       assert.equal(url.origin,root.origin);assert.ok(url.pathname.startsWith(root.pathname));
-      assert.ok(known.has(url.pathname.slice(root.pathname.length)),`Missing bundled resource: ${source} -> ${relative}`);
+      assert.ok(known.has(url.pathname.slice(root.pathname.length)),source+' -> '+relative);
     }
   }
 });
 
-test('manifest downloads are local GET requests that refuse redirects and omit credentials',async()=>{
+test('manifest requests are credential-free local GETs with no request body',async()=>{
   const previous=globalThis.fetch;let calls=0;
   globalThis.fetch=async(url,options)=>{
     calls++;assert.equal(new URL(url).href,new URL('data/patch-manifest.json',site).href);
@@ -42,18 +44,20 @@ test('manifest downloads are local GET requests that refuse redirects and omit c
   finally{globalThis.fetch=previous;}
 });
 
-test('Pages uploads web only, with checks before deployment and no server or package install',async()=>{
+test('expected original SHA is visible and the page has only an EXE file picker',async()=>{
+  const html=await readFile(new URL('index.html',site),'utf8');
+  assert.ok(html.toLowerCase().includes(SOURCE_EXE_SHA256));
+  const pickers=html.match(/<input\b[^>]*type="file"[^>]*>/g)||[];
+  assert.equal(pickers.length,1);assert.match(pickers[0],/accept="[^"\n]*\.exe/);
+  assert.ok(!/<input\b[^>]*id="(?:install-path|patch-settings|patch-exe)"/.test(html));
+  assert.ok(!html.includes('wasm-unsafe-eval'));
+});
+
+test('Pages publishes web only with checks and no server or installed packages',async()=>{
   const workflow=await readFile(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
   assert.match(workflow,/path: web\s/);assert.match(workflow,/needs: build/);assert.match(workflow,/npm run check/);assert.match(workflow,/npm test/);
   assert.ok(!/npm (?:ci|install)|docker|server\.py/.test(workflow));
   const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
   assert.equal(pkg.dependencies,undefined);assert.equal(pkg.devDependencies,undefined);
-});
-
-test('pinned RAR engine and licenses are included; no special isolation API is needed',async()=>{
-  const wasm=await readFile(new URL('engine/vendor/unrar/unrar.wasm',site));
-  assert.equal(createHash('sha256').update(wasm).digest('hex'),'c7d79f869196e3c79c053ba74a8f629116de8293a94f60cc851bbcd7977d0c2b');
-  for(const name of ['LICENSE-MIT.txt','LICENSE-UnRAR.txt'])assert.ok((await readFile(new URL('engine/vendor/unrar/'+name,site))).length>100);
-  const source=await readFile(new URL('engine/rar-select.js',site),'utf8');
-  assert.ok(!/new SharedArrayBuffer|navigator\.storage|createSyncAccessHandle/.test(source));
+  assert.equal(pkg.scripts['test:archive'],undefined);assert.equal(pkg.scripts['test:exe'],'node tests/real-exe.mjs');
 });

@@ -32,14 +32,17 @@ export async function verifySite({write=false}={}){
   const totalBytes=files.reduce((n,f)=>n+f.size,0);
   assert.ok(totalBytes<1_000_000_000,'Published Pages site must be under 1 GB');
   const manifest=validateManifest(JSON.parse(await readFile(new URL('data/patch-manifest.json',web),'utf8')));
-  const requiredData=['patch-manifest.json',manifest.configRulesFile,...Object.values(manifest.profiles).map(p=>p.payload.file)].sort();
+  const requiredData=['patch-manifest.json',...Object.values(manifest.profiles).map(p=>p.payload.file)].sort();
   assert.deepEqual(paths.filter(p=>p.startsWith('data/')).map(p=>p.slice(5)).sort(),requiredData,'Only active patch data may be published');
   for(const p of Object.values(manifest.profiles)){
     const file=files.find(f=>f.path==='data/'+p.payload.file);
     assert.equal(file?.size,p.payload.size);assert.equal(file?.sha256,p.payload.sha256);
   }
-  const wasm=files.find(f=>f.path==='engine/vendor/unrar/unrar.wasm');
-  assert.equal(wasm?.size,207593);assert.equal(wasm?.sha256,'c7d79f869196e3c79c053ba74a8f629116de8293a94f60cc851bbcd7977d0c2b');
+  const runtimeFiles=['.nojekyll','app.js','index.html','release.js','style.css','worker.js',
+    'engine/apply-prineo-delta.mjs','engine/hash.js','engine/patch.js',
+    'data/patch-manifest.json',manifest.profiles[manifest.source.sha256].payload.file].map(p=>p.endsWith('.ppd.gz')?'data/'+p:p).sort();
+  assert.deepEqual(paths,runtimeFiles,'Publish only the raw EXE patching runtime and its one delta');
+  assert.equal(Object.keys(manifest.profiles).length,1,'Only the explicitly supported original EXE is accepted');
   const inventory={schemaVersion:1,project:'pripara-arcade-patcher',applicationVersion:manifest.applicationVersion,patchVersion:manifest.patchVersion,files};
   if(write)await writeFile(inventoryURL,JSON.stringify(inventory,null,2)+'\n');
   const expected=JSON.parse(await readFile(inventoryURL,'utf8'));
@@ -55,7 +58,7 @@ export async function verifySite({write=false}={}){
   const packageJson=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
   assert.equal(packageJson.name,'pripara-arcade-patcher');
   assert.equal(packageJson.version,manifest.applicationVersion);
-  const summary={passed:true,project:packageJson.name,version:packageJson.version,patch:manifest.patchVersion,publicFiles:files.length,publicBytes:totalBytes,largestAsset:files.reduce((a,b)=>a.size>b.size?a:b),patchBytes:files.filter(f=>f.path.endsWith('.ppd.gz')).reduce((n,f)=>n+f.size,0),targetExeSha256:manifest.exe.sha256};
+  const summary={passed:true,project:packageJson.name,version:packageJson.version,patch:manifest.patchVersion,publicFiles:files.length,publicBytes:totalBytes,largestAsset:files.reduce((a,b)=>a.size>b.size?a:b),patchBytes:files.filter(f=>f.path.endsWith('.ppd.gz')).reduce((n,f)=>n+f.size,0),sourceExeSha256:manifest.source.sha256,sourceExeSize:manifest.source.size,targetExeSha256:manifest.exe.sha256,inputFormat:'raw-exe',outputFormat:'raw-exe'};
   return summary;
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url))){
